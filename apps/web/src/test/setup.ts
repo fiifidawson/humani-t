@@ -29,6 +29,11 @@ if (
 	});
 }
 
+// jsdom lays nothing out, so it has no scrollIntoView; a test spies on this one.
+if (!("scrollIntoView" in Element.prototype)) {
+	Object.assign(Element.prototype, { scrollIntoView() {} });
+}
+
 function clearCookies(): void {
 	for (const pair of document.cookie.split(";")) {
 		const name = pair.split("=")[0]?.trim();

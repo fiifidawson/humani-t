@@ -813,13 +813,15 @@ The order of parts follows `agents/render.py::brief_markdown`. The canvas has a 
 #### Option cards
 
 ```text
-┌ Cash transfers ─────────────── ●●○ Moderate evidence ┐ ┌ Vouchers ──── ●○○ Weak evidence ┐
+┌──────────────────────────────────────────────────────┐ ┌─────────────────────────────────┐
+│ ●●○ Moderate evidence                                │ │ ●○○ Weak evidence               │
+│ Cash transfers                                       │ │ Vouchers                        │
 │ Unconditional cash, by mobile money where possible.  │ │ …                               │
 │                                                      │ │                                 │
 │ Benefits                                             │ │                                 │
 │ + Households buy what they most need [P0012] [P0031] │ │                                 │
 │ + Lower delivery cost than in-kind food [P0044]      │ │                                 │
-│ + Supports local traders  ⟡ reasoning, not a source  │ │                                 │
+│ + Supports local traders  ⟡                          │ │                                 │
 │                                                      │ │                                 │
 │ Risks                                                │ │                                 │
 │ − Prices can rise in small markets [P0012] [P0044]   │ │                                 │
@@ -831,15 +833,15 @@ The order of parts follows `agents/render.py::brief_markdown`. The canvas has a 
 
 - **Layout:** side by side (2 to 4 cards). Below 900 px of canvas width, they stack, each collapsed to its name, strength and counts ("3 benefits · 2 risks"), and open on tap.
 - **Benefits** start with `+` and use the blue `benefit.*` style; **risks** start with `−` and use the yellow `risk.*` style (§9.2.3). The words "Benefits" and "Risks" head each list.
-- **Claims marked `hypothesis`** are in italics with "⟡ reasoning, not a source". They never carry citation chips.
-- **Evidence strength** uses the four words and a three-step bar (section [8.1](#81-evidence-strength)). The meter's meaning is on hover and in the "?" next to it.
+- **Claims marked `hypothesis`** are in italics with a ⟡ icon. Its words, "reasoning, not a source", show on hover and are what screen readers say. They never carry citation chips.
+- **Evidence strength** uses the four words and a three-step bar (section [8.1](#81-evidence-strength)). The meter's meaning is on hover and in the "?" next to it. It sits at the top of every card, on its own line, so the meters line up across cards whatever the options' names.
 - **No ranking.** Cards keep the order the Writer gave. No card is highlighted unless the user picks a priority (below).
 
 #### Trade-off matrix
 
 A table of criteria (rows) by options (columns). Each cell is the Writer's short assessment with its source chips.
 
-Above it, **Humanitarian principles in this brief** lists Humanity, Neutrality, Independence, Impartiality and Do no harm, each marked **Weighed** (a link to its row) or **Not discussed**. It shows coverage, never a score; the API works it out from the rows.
+Above it, **Humanitarian principles in this brief** lists Humanity, Neutrality, Independence, Impartiality and Do no harm, each marked **Weighed** (a link to its row) or **Not discussed**. It shows coverage, never a score; the API works it out from the rows. Each principle has its own icon: Humanity a hand with a heart, Impartiality scales, Neutrality a dove, Independence a compass, Do no harm a shield.
 
 ```text
 ┌ Trade-offs ─────────────────────── What matters most to you? [Do no harm ▾] ┐
@@ -872,7 +874,7 @@ Above it, **Humanitarian principles in this brief** lists Humanity, Neutrality, 
 │ │ [P0012] [P0044]              │ │ larger towns [P0031]         │      │
 │ └──────────────────────────────┘ └──────────────────────────────┘      │
 │ What this means: the effect likely depends on market size. Camps      │
-│ near Gao have small markets.  ⟡ reasoning, not a source               │
+│ near Gao have small markets.  ⟡                                       │
 └───────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -1033,7 +1035,7 @@ Source: `GET /projects/{id}/brief/trace`; streamed live as `agent.step`.
 - When nothing relevant is found, the answer card says "Nothing in this project answers that" and offers "Start a new search".
 - **A request to change the search is not answered.** "Get more papers", "update the booleans", "add Kenya": before answering, the Planner decides whether the message asks about the evidence at all. If it asks for more or different papers, the card says "That asks to change the search, not about the papers found so far. Change the search to look for more or different papers." and offers **Change the search**, which switches the box and carries the words over. Nothing runs until the new draft is accepted.
 
-**Built so far (Wave 2):** once the latest run has a decision brief, two pressed-or-not buttons sit above the box: **Ask about the evidence** (chosen at first) and **Change the search**. Without a brief the box only changes the search. A question continues the latest thread, or starts one when there is none (`POST /reviews/{id}/questions`). Once a thread exists, an outlined **New thread** button sits beside the choice while asking is chosen; pressed (it shows as pressed, and the box's placeholder says "Ask a question to start a new thread"), the next question starts a thread, and the one after continues it. Pressed again, it goes back to continuing the latest thread. A new thread need not wait for the last answer, since the API answers one question at a time per thread. In the chat, every thread but the oldest opens with a quiet "New thread" divider. Under the conversation, a disclosure ("2 threads") lists the threads, newest first, each with its first question, how many questions it has and when it started; choosing one scrolls to its first question and moves focus there, and its **Open** link goes to the thread's own page (`/p/:project/ask/:thread`, from `GET /threads/{id}`): its questions and answers in order, a link back to the review, and, for owners and reviewers, a box that asks in that thread, so an older thread can be continued there. Viewers see the list, the dividers and the thread page too. An answer longer than 60 words shows its first 60 and **Read all**, which expands it in place. Your question shows at once with "Sending your question…", then as the API stored it (masked words as tags) with "Searching the evidence…" while the browser polls `GET /questions/{id}` every 2 seconds. The box waits until the last question is answered, unless New thread is pressed. Questions and answers sit in the chat by the time they were asked, so they come after the brief they follow. Viewers read them; their box says "You can read the answers. Only owners and reviewers can ask." When nothing in the project answers, the answer card offers **Change the search** rather than "Start a new search": it switches the box to changing the search and fills it with the question as a starting point, unless something is already typed there, which is kept. A new search is a new review; most often the question shows the current search missed something, which a change fixes. Not built yet: "Add to brief notes" and the full privacy receipt.
+**Built so far (Wave 2):** once the latest run has a decision brief, two pressed-or-not buttons sit above the box: **Ask about the evidence** (chosen at first) and **Change the search**. Without a brief the box only changes the search. A question continues the latest thread, or starts one when there is none (`POST /reviews/{id}/questions`). Once a thread exists, an outlined **New thread** button sits beside the choice while asking is chosen; pressed (it shows as pressed, and the box's placeholder says "Ask a question to start a new thread"), the next question starts a thread, and the one after continues it. Pressed again, it goes back to continuing the latest thread. A new thread need not wait for the last answer, since the API answers one question at a time per thread. In the chat, every thread but the oldest opens with a quiet "New thread" divider. Under the conversation, a disclosure ("2 threads") lists the threads, newest first, each with its first question, how many questions it has and when it started; choosing one scrolls to its first question and moves focus there, and its **Open** link goes to the thread's own page (`/p/:project/ask/:thread`, from `GET /threads/{id}`): its questions and answers in order, a link back to the review, and, for owners and reviewers, a box that asks in that thread, so an older thread can be continued there. Viewers see the list, the dividers and the thread page too. An answer longer than 60 words shows its first 60 and **Read all**, which expands it in place. Your question shows at once with "Sending your question…", and the chat scrolls down to it, then as the API stored it (masked words as tags) with "Searching the evidence…" while the browser polls `GET /questions/{id}` every 2 seconds. The box waits until the last question is answered, unless New thread is pressed. Questions and answers sit in the chat by the time they were asked, so they come after the brief they follow. Viewers read them; their box says "You can read the answers. Only owners and reviewers can ask." When nothing in the project answers, the answer card offers **Change the search** rather than "Start a new search": it switches the box to changing the search and fills it with the question as a starting point, unless something is already typed there, which is kept. A new search is a new review; most often the question shows the current search missed something, which a change fixes. Not built yet: "Add to brief notes" and the full privacy receipt.
 
 ### 6.13 Documents
 
@@ -1274,7 +1276,7 @@ The brief uses four values (`Strength` in `schemas.py`). The interface always sh
 Every claim has `support`:
 
 - **evidence:** "the cited passages say this". Shown in normal text with citation chips.
-- **hypothesis:** "the model's inference, not a source". Shown in italics with "⟡ reasoning, not a source", and no chips.
+- **hypothesis:** "the model's inference, not a source". Shown in italics with a ⟡ icon, whose words "reasoning, not a source" show on hover and are its accessible name, and no chips.
 
 The legend sits at the top of the options section: "+ benefit · − risk · [P0012] a cited source · ⟡ reasoning, not a source".
 

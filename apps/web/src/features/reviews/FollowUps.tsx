@@ -501,11 +501,19 @@ export function useFollowUpTurns(
 export function SendingQuestion() {
 	const { actions } = useReview();
 	const { ask } = actions;
+	const sent = useRef<HTMLDivElement | null>(null);
+	// Each send is a new `variables` object, so each one brings the chat down to it.
+	// No smooth scrolling: a script's smooth scroll ignores the reduced-motion setting.
+	useEffect(() => {
+		if (ask.variables !== undefined) {
+			sent.current?.scrollIntoView({ block: "end" });
+		}
+	}, [ask.variables]);
 	if (ask.variables === undefined || ask.isSuccess || ask.isIdle) {
 		return null;
 	}
 	return (
-		<>
+		<Stack ref={sent} gap="4">
 			<ChatCard title="Follow-up question" tone="person">
 				<Text whiteSpace="pre-wrap" overflowWrap="anywhere">
 					{ask.variables.question}
@@ -523,7 +531,7 @@ export function SendingQuestion() {
 					}}
 				/>
 			) : null}
-		</>
+		</Stack>
 	);
 }
 
