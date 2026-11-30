@@ -249,7 +249,13 @@ describe("options, evidence and reasoning (UI_UX_SPEC §6.9, §8.1, §8.2)", () 
 			}),
 		).toHaveLength(2);
 		expect(reasoned).toHaveTextContent("Supports local traders");
-		expect(reasoned).toHaveTextContent("reasoning, not a source");
+		// An icon, its words on hover and for screen readers, not beside the text.
+		expect(reasoned).not.toHaveTextContent("reasoning, not a source");
+		expect(
+			within(reasoned as HTMLElement).getByRole("img", {
+				name: "reasoning, not a source",
+			}),
+		).toHaveAttribute("title", "reasoning, not a source");
 		expect(
 			within(reasoned as HTMLElement).queryByRole("button"),
 		).not.toBeInTheDocument();
@@ -675,6 +681,21 @@ describe("disagreements, gaps, sources and checks (UI_UX_SPEC §6.9, §8.3)", ()
 		});
 		const row = canvas.querySelector(weighed.getAttribute("href") ?? "#none");
 		expect(row).toHaveTextContent("Do no harm");
+	});
+
+	it("gives each humanitarian principle its own icon", async () => {
+		const { path } = briefed();
+		const { canvas } = await openBrief(path);
+
+		const principles = within(canvas).getByRole("region", {
+			name: "Humanitarian principles in this brief",
+		});
+		const icons = within(principles)
+			.getAllByRole("listitem")
+			.map((item) => item.querySelector("svg")?.getAttribute("class"));
+		expect(icons).toHaveLength(5);
+		expect(icons.every((icon) => icon !== undefined)).toBe(true);
+		expect(new Set(icons).size).toBe(5);
 	});
 });
 

@@ -1,5 +1,5 @@
 import { screen, waitFor, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { expectNoAccessibilityViolations } from "../../test/axe";
 import {
 	answerCiting,
@@ -156,11 +156,33 @@ describe("asking a follow-up question (UI_UX_SPEC §5.3.9, §11.3)", () => {
 		expect(answer).toHaveTextContent(
 			"Staple prices rose by 5 to 12 percent in small markets after cash distributions.",
 		);
-		expect(answer).toHaveTextContent("reasoning, not a source");
+		expect(
+			within(answer).getByRole("img", { name: "reasoning, not a source" }),
+		).toBeInTheDocument();
 		expect(answer).toHaveTextContent("1 source · 1 item masked");
 		expect(
 			screen.queryByText("Searching the evidence…"),
 		).not.toBeInTheDocument();
+	});
+
+	it("scrolls down to each question as you send it", async () => {
+		const { path, questions, review } = reviewed();
+		questions.addAnswered(review, "Do prices rise in Gao?");
+		const scroll = vi.spyOn(Element.prototype, "scrollIntoView");
+		const { user } = renderApp(path);
+		await screen.findByRole("article", { name: "Answer" });
+
+		await user.type(await composer(), "Which markets recover first?{Enter}");
+
+		await waitFor(() =>
+			expect(
+				scroll.mock.contexts.some(
+					(element) =>
+						element instanceof Element &&
+						element.textContent?.includes("Which markets recover first?"),
+				),
+			).toBe(true),
+		);
 	});
 
 	it("opens a cited passage in the source panel", async () => {

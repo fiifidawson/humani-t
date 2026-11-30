@@ -147,6 +147,26 @@ export function CitationChip({
 	);
 }
 
+export const REASONING = "reasoning, not a source";
+
+/** The model's inference, not a cited passage: an icon, its words on hover (§8.2). */
+export function ReasoningMark() {
+	return (
+		<Box
+			as="span"
+			role="img"
+			aria-label={REASONING}
+			title={REASONING}
+			display="inline-flex"
+			verticalAlign="middle"
+			color="fg.muted"
+			cursor="help"
+		>
+			<Sparkle size={12} aria-hidden="true" />
+		</Box>
+	);
+}
+
 /**
  * One claim (§8.2): evidence in plain text with its chips, or the model's
  * reasoning in italics, marked, and never with a chip.
@@ -163,19 +183,7 @@ export function ClaimText({
 	if (claim.support === "hypothesis") {
 		return (
 			<chakra.span fontStyle="italic">
-				<MaskedText text={claim.text} isInline />{" "}
-				<Text
-					as="span"
-					display="inline-flex"
-					alignItems="center"
-					gap="1"
-					fontSize="xs"
-					color="fg.muted"
-					fontStyle="normal"
-				>
-					<Sparkle size={12} />
-					reasoning, not a source
-				</Text>
+				<MaskedText text={claim.text} isInline /> <ReasoningMark />
 			</chakra.span>
 		);
 	}

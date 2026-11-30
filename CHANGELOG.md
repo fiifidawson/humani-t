@@ -18,6 +18,10 @@ All notable changes to humani-t are recorded here. The format follows [Keep a Ch
 
 ### Changed
 
+- **Reasoning is an icon.** A claim that is the model's reasoning ends with ⟡ alone; "reasoning, not a source" shows on hover and is what screen readers say.
+- **Option cards line up.** Each card's evidence strength sits on its own line above the option's name, so the meters line up whatever the names' length.
+- **Each humanitarian principle has its own icon** in the brief: Humanity, Impartiality, Neutrality, Independence and Do no harm.
+- **Sending a follow-up scrolls the chat down** to your question.
 - **How this brief was made** shows the agents as a timeline: every round in order, each step a sentence saying what the agent did, what it found and how long it took, with its details on demand. It replaces the loop diagram and round picker.
 
 ## [0.1.0] - 2026-11-24
