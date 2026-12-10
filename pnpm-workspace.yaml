@@ -14,11 +14,12 @@ peerDependencyRules:
   allowedVersions:
     openapi-typescript>typescript: "6"
 
-# GHSA-g3hv-75wg-m249 (pattern amplification, fixed in minimatch 11.0.1). Redocly's
+# GHSA-g3hv-75wg-m249 (fixed in minimatch 11.0.1), and GHSA-cf2h-pxjq-68xw,
+# GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75 (fixed in 11.0.8). Redocly's
 # 1.x line, which openapi-typescript 7.13.0 (the latest) needs, pins minimatch
 # 5.1.9 exactly, so there is no parent to upgrade. Redocly calls it only to match
 # configured HTTP headers to remote spec URLs, which `gen:api` never uses; v11 is
 # not callable as a function, so if that path is ever reached it fails loudly.
 # Remove this once openapi-typescript depends on a Redocly without minimatch 5.
 overrides:
-  "@redocly/openapi-core>minimatch": "^11.0.1"
+  "@redocly/openapi-core>minimatch": "^11.0.8"
