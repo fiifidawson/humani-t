@@ -1025,8 +1025,36 @@ class DocumentEvidence:
                 continue
             text = await self._seal.open_masked(uow, mask)
             detail = await self._seal.open_detail(uow, mask)
-            passages.extend(document_passages(document, text, detail.masked_page_starts))
+            page_starts = detail.masked_page_starts
+            later = await self._with_later_rules(uow, document.id, detail, privacy.rules)
+            if later is not None:
+                text, page_starts = later
+            passages.extend(document_passages(document, text, page_starts))
         return tuple(passages)
+
+    async def _with_later_rules(
+        self,
+        uow: UnitOfWork,
+        document_id: UUID,
+        detail: MaskDetail,
+        rules: Sequence[MaskingRule],
+    ) -> tuple[str, tuple[int, ...]] | None:
+        """The approved text with rules added since its approval; `None` when none adds a mask.
+
+        A later rule only adds masks, so the approval still holds. Without this, the guard
+        refuses every model call that retrieves a passage holding the new rule's term.
+        """
+        if not rules:
+            return None
+        stored = await uow.documents.get_text(document_id)
+        if stored is None:
+            return None
+        raw = await self._seal.open_raw(uow, stored)
+        spans = _with_rules(raw, detail.spans, rules)
+        if set(spans) == set(detail.spans):
+            return None
+        masked, page_starts = remask(raw, spans, stored.page_starts)
+        return masked.masked, page_starts
 
     async def _unmasked_passages(
         self, uow: UnitOfWork, project_id: UUID, rules: Sequence[MaskingRule]
