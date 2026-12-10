@@ -209,6 +209,7 @@ Test paths are relative to `services/api/tests/`.
 | Production refuses plain http to a model server outside the deployment | `settings.py` | `TestInferenceDestination::test_production_refuses_plain_http_to_a_host_outside_the_deployment` |
 | The model server's token reaches only the model server | `api/dependencies.py` | `test_outbound_wiring.py::TestInference` |
 | Every model call passes the prompt guard first; a refusal or a guard error stops it | `application/inference.py` | `test_inference.py::TestPromptGuard` |
+| The guard scans the exact outgoing text, the output schema included, and refuses the call on anything the pattern detector finds outside a placeholder (an email, phone, ID, medical record or passport number, IBAN, card number, IP address or coordinates); it never repairs the prompt, and the refusal names types and counts, never a value | `privacy/guard.py`, `api/dependencies.py` (`prompt_guard`) | `test_privacy_sanitizer.py::TestLeakCheckPromptGuard`, `::TestGuardedInferenceWithTheRealGuard::test_the_wired_guard_refuses_an_unmasked_email` |
 | Model answers validated against the requested JSON schema; nothing unchecked returned | `inference/schema.py`, `inference/ollama.py`, `inference/openai_compatible.py` | `test_inference.py::TestOllama`, `TestOutputValidation`, `test_inference_openai.py::TestStrictMode::test_a_dropped_keyword_is_still_enforced_on_the_answer` |
 | A hosted model API is reached only with `inference_api=openai` and `allow_hosted_inference` (a `compose.yaml` edit); its key travels only to that host | `settings.py`, `api/dependencies.py` | `test_settings.py::TestInferenceDestination::test_choosing_the_openai_format_does_not_open_hosted_apis`, `test_outbound_wiring.py::TestInference::test_a_hosted_api_key_travels_only_to_that_api` |
 | A model provider's own error text is never repeated in our errors or logs (it can echo the request) | `inference/openai_compatible.py` | `test_inference_openai.py::TestFailures` |
@@ -301,7 +302,6 @@ Proven by CI jobs rather than pytest: each job fails if the control is removed. 
 | --- | --- |
 | A project whose every owner is disabled cannot be managed or deleted; there is no admin recovery | Later, with an audited operator command |
 | Refused project actions (403, 404) are not audited | Revisit with the threat model (M14) |
-| The prompt guard allows everything: no leak check yet before a model call (brief rule 1) | Masking lane, `architecture.md` §3.9.1 |
 | Rate limits are per process; N workers can send N times a source's limit | A shared limiter in Valkey, when more than one process searches |
 | Outbound refusals are logged but not audited | Revisit with the threat model (M14) |
 | SMTP over TLS untested (59% coverage of `email/smtp.py`) | A CI job against a TLS mail server; not part of the M4 containers work |
