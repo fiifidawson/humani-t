@@ -70,11 +70,13 @@ LABEL org.opencontainers.image.title="humani-t web" \
 # bind ports 80 and 443 inside a container.
 COPY --from=caddy /usr/local/bin/caddy /usr/bin/caddy
 
-# curl, with libcurl and brotli, comes with the base image; nothing here uses it,
-# and it is where the base image's known vulnerabilities sit.
+# curl, with libcurl and brotli, comes with the base image; nothing here uses it.
+# The upgrade takes Alpine's security fixes (OpenSSL, BusyBox) released after the
+# pinned base image was built, as the API image does with apt.
 # /data holds certificates and the ACME account; /config, Caddy's autosave. Both
 # must belong to the unprivileged user before a volume is first created from them.
 RUN apk del --no-cache curl \
+    && apk upgrade --no-cache \
     && mkdir -p /data/caddy /config/caddy \
     && chown -R 10001:10001 /data /config
 

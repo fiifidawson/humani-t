@@ -91,7 +91,7 @@ The file itself is `<HUMANI_T_DOCUMENT_STORAGE_DIR>/<project id>/<document id>.s
 - **Decision:** the worker stores masked version 1. Each correction (mask a range, remove a mask with a reason) is a new version, made from the unchanged raw text, the spans in force and the project's current rules, written only if the stored version is still the one the owner saw. An approval names the version; a later correction sends the document back to review, and the evidence uses a document only while its last review approves its current version.
 - **Why:** architecture §3.9.1 (masking is derived and correctable) and the provenance test: who approved what, and when, six months later.
 - **Rejected:** editing masked text directly; approving "the document" rather than a version.
-- **Costs:** project rules added after an approval reach the document only at its next correction (G16.4).
+- **Costs:** none left for rules: a project rule added after an approval is applied to the approved text when it is read as evidence, adding masks only (G16.4, closed 2026-12-10).
 - **Where:** [`domain/documents.py`](../../services/api/app/domain/documents.py) (`Document.corrected`, `Document.decided`, `removable_spans`), [`application/documents.py`](../../services/api/app/application/documents.py) (`_correct`, `decide`, `DocumentEvidence`).
 - **Proven by:** `tests/test_documents_api.py::TestReview`, `::TestApproval`, `::TestEvidence`.
 
@@ -160,7 +160,7 @@ The file itself is `<HUMANI_T_DOCUMENT_STORAGE_DIR>/<project id>/<document id>.s
 | --- | --- |
 | Pre-signed download URLs | They bypass membership and audit (architecture §3.3); there is no raw-file download at all |
 | Low-confidence spans first | Detectors report no confidence yet (G16.3) |
-| Re-masking approved documents when a rule changes | Not built in this wave (G16.4) |
+| Re-masking approved documents when a rule changes | Built: applied when the evidence is read, adding masks only (G16.4) |
 
 ## Libraries
 
@@ -384,7 +384,7 @@ uv run pytest tests/test_documents_domain.py tests/test_document_extraction.py t
 | G16.1 | XLSX, PPTX, EML and HTML are not accepted (UI_UX_SPEC §6.13 lists them) | teams convert those files first | XLSX and PPTX reuse the DOCX reader's checks; HTML and EML use the standard library's parsers |
 | G16.2 | No OCR: text in images is not read | a scan fails with `no_text`; a photographed ID inside a PDF is never masked | OCR, or mmore, behind `DocumentExtractor` |
 | G16.3 | No "low-confidence spans first": detectors report no confidence | the reviewer reads every span | add a confidence to `MaskSpan` from the name model |
-| G16.4 | A project rule added after approval reaches a document only at its next correction | an approved document can still name someone a later rule masks | re-mask approved documents, adding masks only, when a rule is added |
+| G16.4 | Closed (2026-12-10): a rule added after approval is applied to the approved text when it is read as evidence, adding masks only, so the approval still holds | — | — |
 | G16.5 | The brief's source details know only papers: a `D` tag has no title in the brief | the source panel shows the passage without a document name | the brief lane adds documents to its `SourceCatalogue` (deciding whether a file name may be shown) |
 | G16.6 | Closed: the Caddyfile gives the upload path its own limit (21 MiB) | — | — |
 | G16.7 | Closed: `clamav` and `freshclam` are in `compose.yaml`, profile `malware-scan` (D16.10) | — | — |

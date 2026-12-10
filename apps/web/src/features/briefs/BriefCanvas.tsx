@@ -22,7 +22,17 @@ import {
 } from "@chakra-ui/react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
-import { HeartHandshake, TriangleAlert } from "lucide-react";
+import {
+	Bird,
+	Compass,
+	HandHeart,
+	HeartHandshake,
+	type LucideIcon,
+	Scale,
+	ShieldPlus,
+	Sparkle,
+	TriangleAlert,
+} from "lucide-react";
 import { type ReactNode, useCallback, useId, useState } from "react";
 import { isApiError } from "../../api/problem";
 import type { components } from "../../api/schema.gen";
@@ -281,8 +291,11 @@ function StrengthHelp() {
 							not a GRADE rating.
 						</Text>
 						<Text mt="1">
-							+ benefit · − risk · a chip is a cited source · reasoning is
-							marked as not a source
+							+ benefit · − risk · a chip is a cited source ·{" "}
+							<chakra.span display="inline-flex" verticalAlign="middle">
+								<Sparkle size={12} aria-hidden="true" />
+							</chakra.span>{" "}
+							marks reasoning, not a source
 						</Text>
 					</Box>
 				</Reveal>
@@ -370,12 +383,11 @@ function OptionCard({
 			borderColor={priority === null ? "border" : "focusRing"}
 			bg="bg.panel"
 		>
-			<Flex justify="space-between" gap="3" wrap="wrap" align="baseline">
-				<Heading as="h4" id={id} fontSize="md" fontWeight="semibold">
-					{option.name}
-				</Heading>
-				<EvidenceBadge strength={option.strength} />
-			</Flex>
+			{/* On its own line above the name, so the meters line up whatever the names' length. */}
+			<EvidenceBadge strength={option.strength} />
+			<Heading as="h4" id={id} fontSize="md" fontWeight="semibold" mt="1.5">
+				{option.name}
+			</Heading>
 			{priority === null ? null : (
 				<Text fontSize="xs" color="link" mt="1">
 					Fits your priority: {priority}
@@ -464,6 +476,20 @@ const rowAnchor = (criterion: string) =>
 		.toLowerCase()
 		.replace(/[^a-z0-9]+/g, "-")}`;
 
+const PRINCIPLE_ICONS: Record<string, LucideIcon> = {
+	humanity: HandHeart,
+	impartiality: Scale,
+	neutrality: Bird,
+	independence: Compass,
+	"do no harm": ShieldPlus,
+};
+
+/** Each principle's own icon; it repeats the name, so screen readers skip it. */
+function PrincipleIcon({ name }: { name: string }) {
+	const Icon = PRINCIPLE_ICONS[name.toLowerCase()] ?? HeartHandshake;
+	return <Icon size={16} aria-hidden="true" />;
+}
+
 /**
  * Which humanitarian principles the trade-offs weigh, each linked to its row, and
  * which they leave out. Coverage, never a score: the API says which is which.
@@ -498,6 +524,7 @@ function Principles({ principles }: { principles: Brief["principles"] }) {
 						bg={principle.trade_off === null ? "transparent" : "benefit.bg"}
 						fontSize="sm"
 					>
+						<PrincipleIcon name={principle.name} />
 						<Text as="span" fontWeight="medium">
 							{principle.name}
 						</Text>

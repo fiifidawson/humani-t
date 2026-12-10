@@ -467,6 +467,20 @@ class TestEvidence:
         assert "[EMAIL_1]" in text
         assert passages[0].locator.startswith("characters 0-")
 
+    def test_a_rule_added_after_approval_masks_its_term_in_the_evidence(
+        self, team: DocumentTeam
+    ):
+        document_id = team.uploaded(REPORT.encode())
+        team.process()
+        _approve(team, document_id)
+        send(team.owner, "POST", team.team.path("/masking-rules"), {"term": STAFF})
+
+        text = " ".join(p.text for p in _passages(team))
+
+        assert STAFF not in text
+        assert EMAIL not in text
+        assert "[EMAIL_1]" in text
+
     def test_a_pdfs_passages_name_their_page(self, team: DocumentTeam):
         document_id = team.uploaded(pdf("Cash on page one.", "Vouchers on page two."), "a.pdf")
         team.process()
