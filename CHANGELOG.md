@@ -14,6 +14,7 @@ All notable changes to humani-t are recorded here. The format follows [Keep a Ch
 
 ### Fixed
 
+- **A masking rule added after a document was approved now masks it in the evidence.** Before, the approved text kept the term, and the prompt guard refused every brief or follow-up that retrieved it.
 - Your own messages in the chat stand out from the chat column in the dark theme.
 
 ### Changed
