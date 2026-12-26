@@ -131,6 +131,10 @@ humani-t has one version for the whole repository, following [Semantic Versionin
 
 Report vulnerabilities privately, as described in [`SECURITY.md`](SECURITY.md). Never in a public issue.
 
+## Contact
+
+Bugs and ideas go in [GitHub issues](https://github.com/fiifidawson/humani-t/issues). For anything else, email the maintainer at edem [dot] fiifi [dot] dawson [at] gmail [dot] com.
+
 ## Licence
 
 [Apache License 2.0](LICENSE). Contributors follow the [Code of Conduct](CODE_OF_CONDUCT.md).
