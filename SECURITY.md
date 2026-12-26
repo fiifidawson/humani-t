@@ -8,6 +8,8 @@ humani-t is built for humanitarian teams whose data can put people at risk if it
 
 Report it privately through GitHub: open the repository's **Security** tab and choose **Report a vulnerability** ([direct link](https://github.com/fiifidawson/humani-t/security/advisories/new)). Only the maintainers can see the report, and we can work on a fix and an advisory with you in the same place.
 
+If you cannot use GitHub, email edem [dot] fiifi [dot]  dawson [at] gmail [dot] com with "humani-t security" in the subject.
+
 Please include:
 
 - what an attacker could do, and what they need first (an account, a role in a project, network access);

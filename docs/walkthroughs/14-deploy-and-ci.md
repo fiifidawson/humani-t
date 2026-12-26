@@ -194,7 +194,7 @@ Until this phase humani-t ran only on a developer's machine: the API under `uv r
 - **Decision:** `CONTRIBUTING.md` covers setup on Windows, macOS and Linux, the tests-first order, the checks, and Conventional Commits. `SECURITY.md` routes reports to GitHub private vulnerability reporting, with response targets and scope. `CODE_OF_CONDUCT.md` is the Contributor Covenant 2.1, fetched from its source repository (`EthicalSource/contributor_covenant`, `content/version/2/1/code_of_conduct.md`) with only the front matter removed. Issue forms ask for fictional data only and for the privacy impact of a feature; blank issues are off. The pull request template is the `CLAUDE.md` "Before saying it is done" list.
 - **Why:** the first thing a would-be contributor or a security researcher reads decides whether they come back. Asking for fictional data in every form protects the people this project is for.
 - **Rejected:** retyping the Code of Conduct (it must be the exact text to be the Contributor Covenant).
-- **Costs:** the Code of Conduct still contains `[INSERT CONTACT METHOD]` until the maintainer chooses a contact (G14.6).
+- **Costs:** none left: the Code of Conduct names the maintainer's email as its contact (G14.6, closed 2026-12-26).
 - **Where:** the files above, and `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md`.
 - **Proven by:** reading them; T14.23 for the GitHub settings they rely on.
 
@@ -423,7 +423,7 @@ docker run --rm -v "${PWD}/.github:/repo/.github:ro" -w /repo ghcr.io/zizmorcore
 | G14.2 | The CSP and Trusted Types are checked as headers, not in a browser running the app | A library that writes `innerHTML` would break the app in production only | M13: Playwright against the compose stack, failing on any CSP violation (T14.19 by hand until then) |
 | G14.4 | `migrate` runs with `HUMANI_T_ENVIRONMENT=development` because `migrations/env.py` validates the whole `Settings` | None today (Alembic uses only the migration URL), but a future production-only check would not apply to it | `env.py` reads only the migration URL; then remove the override |
 | G14.5 | Behind Docker Desktop, every client appears as Docker's gateway address | Per-IP throttling applies to all clients together on Windows and macOS hosts | Production is Linux, where addresses are preserved; documented |
-| G14.6 | `CODE_OF_CONDUCT.md` still reads `[INSERT CONTACT METHOD]` | Nobody can report a conduct problem privately | The maintainer chooses a contact address |
+| G14.6 | Closed (2026-12-26): `CODE_OF_CONDUCT.md` names the maintainer's email, written as `[at]` and `[dot]` against address harvesters | — | — |
 | G14.7 | No published, signed images; operators build from source | Slower installs; no provenance to verify | Publish to GHCR with cosign signatures and SLSA provenance |
 | G14.8 | SMTP over TLS, load across several API workers, mutation testing and API fuzzing are not in CI | See [`controls.md`](../security/controls.md#gaps--known-not-yet-closed) | Each listed there |
 | G14.9 | Valkey uses one shared password, not per-client ACLs | A compromised worker could run any Valkey command | With the job queue's final command set |
