@@ -37,13 +37,13 @@ RUN pnpm --filter @humani-t/web build
 # can lag behind security releases of Go and of Caddy's dependencies. Caddy faces
 # the internet, so those fixes must reach it as soon as they ship. CADDY_VERSION
 # must match the runtime image's tag below; Dependabot updates the tags, not this.
-FROM golang:1.26.11-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab AS caddy
+FROM golang:1.26.12-alpine@sha256:4d2cf55d41880773be5cf6ad35fbdd53d3555d44e476a7892594482eac973bbe AS caddy
 
 ARG CADDY_VERSION=v2.11.7
 # Dependencies raised above what Caddy's go.mod asks for, each fixing a HIGH
 # vulnerability Trivy reports in the release build. Remove an entry once Caddy's
 # own go.mod requires that version or newer.
-ARG DEPENDENCY_FIXES="golang.org/x/net@v0.62.0 github.com/go-jose/go-jose/v4@v4.1.6"
+ARG DEPENDENCY_FIXES="golang.org/x/net@v0.64.0 github.com/go-jose/go-jose/v4@v4.1.6 github.com/klauspost/compress@v1.20.2"
 
 WORKDIR /src
 COPY infrastructure/caddy/main.go ./
